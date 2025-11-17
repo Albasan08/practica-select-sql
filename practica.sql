@@ -76,11 +76,11 @@ INNER JOIN customers ON invoices.CustomerId = customers.CustomerId
 INNER JOIN employees ON customers.SupportRepId = employees.EmployeeId
 
 -- Ejercicio 3: Obtén el nombre del cliente, el país, el nombre del agente y el total
--- ¿El total de qué? 
-SELECT customers.FirstName as nombre_cliente, customers.Country, employees.FirstName as nombre_empleado
+SELECT customers.FirstName as nombre_cliente, customers.Country, employees.FirstName as nombre_empleado, SUM(invoices.Total)
 from customers
 INNER JOIN employees ON customers.SupportRepId = employees.EmployeeId
--- TOTAL FACTURA-- 
+INNER JOIN invoices ON customers.CustomerId = invoices.CustomerId
+GROUP BY invoices.InvoiceId
 
 -- Ejercicio 4: Obtén cada artículo de la factura con el nombre de la canción --
 select invoices.InvoiceId, tracks.name
@@ -99,14 +99,14 @@ INNER JOIN genres ON tracks.GenreId = genres.GenreId
 select playlists.Name, COUNT(playlist_track.TrackId) as canciones_totales
 from playlists
 INNER JOIN playlist_track ON playlist_track.PlaylistId = playlists.PlaylistId
--- NO ESTÁ BIEN, FALTA REVISAR --
+GROUP by playlist_track.PlaylistId
 
 -- Ejercicio 7: Cuánto ha vendido cada empleado -- 
 select employees.EmployeeId, SUM(invoices.Total) as importe_total
 from invoices
 INNER JOIN customers ON invoices.CustomerId = customers.CustomerId
 INNER JOIN employees ON customers.SupportRepId = employees.EmployeeId
--- NO DA BIEN, FALTA REVISAR --
+GROUP BY employees.EmployeeId
 
 -- Ejercicio 8: ¿Quién ha sido el agente de ventas que más ha vendido en 2009?
 
