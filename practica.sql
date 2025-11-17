@@ -57,6 +57,7 @@ WHERE invoicedate BETWEEN '2009-01-01' AND '2011-12-31'
 -- Spain --
 SELECT COUNT(customerid) as clientes_totales FROM customers WHERE country = 'Spain'
 -- Brazil --
+SELECT COUNT(customerid) as clientes_totales FROM customers WHERE country = 'Brazil'
 
 -- Ejercicio 15: Obtén las canciones que su título empiza por 'You' --
 SELECT name from tracks where name LIKE 'You%'
